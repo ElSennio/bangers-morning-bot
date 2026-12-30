@@ -1,0 +1,25 @@
+name: Daily Morning Digest
+
+on:
+  schedule:
+    # 06:30 UTC = 09:30 по Москве
+    - cron: '30 6 * * *'
+  workflow_dispatch: # Позволяет запустить бота вручную кнопкой для теста
+
+jobs:
+  send-digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Run bot
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: go run main.go
