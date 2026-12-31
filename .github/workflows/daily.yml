@@ -3,7 +3,7 @@ name: Daily Morning Digest
 on:
   schedule:
     # 06:30 UTC = 09:30 по Москве
-    - cron: '30 6 * * *'
+    - cron: '23 6 * * *'
   workflow_dispatch: # Позволяет запустить бота вручную кнопкой для теста
 
 jobs:
